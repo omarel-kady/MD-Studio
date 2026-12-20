@@ -1,0 +1,16 @@
+markitdown[all]==0.1.10
+fastapi>=0.110,<1.0
+# uvicorn is capped below 0.55 on purpose: 0.58's default logging config
+# raises ValueError: Unable to configure formatter 'default' on Python 3.13,
+# which stops the app before it serves anything. The launcher also passes
+# log_config=None so this cannot come back.
+uvicorn[standard]>=0.29,<0.55
+python-multipart>=0.0.9
+pystray>=0.19.5
+pillow>=10.0
+# onnxruntime comes in with magika (markitdown's file sniffer). Pinned on
+# Windows so pip cannot pick an old release with no wheel for Python 3.13.
+onnxruntime>=1.31; sys_platform == "win32"
+
+# The Windows OCR binding lives in requirements-ocr-windows.txt and is
+# installed as an optional step: if it fails, the app runs on Tesseract.

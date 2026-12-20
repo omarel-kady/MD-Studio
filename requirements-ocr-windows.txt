@@ -1,0 +1,29 @@
+# Windows OCR binding (Windows.Media.Ocr), optional.
+#
+# Installed by install.bat as a separate, non-fatal step. --only-binary stops
+# pip from ever building these from source, which is what broke an earlier
+# install on Python 3.13 (winsdk had no cp313 wheel).
+#
+# 3.2.1 is the newest line that publishes cp310 / cp311 / cp312 / cp313
+# win_amd64 wheels for every package below.
+#
+# The projection is split into modules, and a call fails at runtime if the
+# module that owns its return type is missing. The list below covers every
+# type the OCR code touches:
+#   OcrEngine, OcrResult          -> Media.Ocr
+#   available_recognizer_languages, result.lines -> Foundation.Collections (IVectorView)
+#   Language                      -> Globalization
+#   StorageFile, FileAccessMode   -> Storage
+#   file.open_async stream        -> Storage.Streams
+#   BitmapDecoder, SoftwareBitmap -> Graphics.Imaging (and Graphics)
+#   IAsyncOperation               -> Foundation
+--only-binary=:all:
+winrt-runtime==3.2.1
+winrt-Windows.Foundation==3.2.1
+winrt-Windows.Foundation.Collections==3.2.1
+winrt-Windows.Globalization==3.2.1
+winrt-Windows.Graphics==3.2.1
+winrt-Windows.Graphics.Imaging==3.2.1
+winrt-Windows.Media.Ocr==3.2.1
+winrt-Windows.Storage==3.2.1
+winrt-Windows.Storage.Streams==3.2.1
